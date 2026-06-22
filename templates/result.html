@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Diagnosis - Sistem Pakar</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+</head>
+<body>
+
+    <header class="page-header">
+        <h1>Hasil Analisis & Kesimpulan Sistem Pakar</h1>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h3>Gejala Terdeteksi</h3>
+            {% for code, name in selected_symptoms.items() %}
+            <div class="badge-symptom">
+                <strong>{{ code }}</strong><br>{{ name }}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <h3>Hasil Analisis Sistem Pakar</h3>
+            
+            {% if matched_diagnoses %}
+                {% for diag in matched_diagnoses %}
+                <div class="diagnosis-block">
+                    <div class="diag-header">
+                        <span class="diag-title">{{ diag.code }} - {{ diag.name }}</span>
+                        <span class="accuracy">Akurasi: {{ diag.accuracy }}%</span>
+                    </div>
+                    
+                    <h4>Rekomendasi Tindakan Solutif:</h4>
+                    
+                    {% for line in diag.solution.split('\n') %}
+                        {% if line.strip() %}
+                            {% set lower_line = line.lower() %}
+                            {% if 'ipconfig' in lower_line or 'ping' in lower_line or 'nslookup' in lower_line or 'tracert' in lower_line or 'netstat' in lower_line or 'cmd' in lower_line or 'command' in lower_line or lower_line.startswith('>') %}
+                                <div class="terminal-box">{{ line.replace('>', '').replace('$', '').strip() }}</div>
+                            {% else %}
+                                <div class="step-box">{{ line.strip() }}</div>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}    
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert-empty">
+                    <strong>Kombinasi Gejala Tidak Dikenali.</strong><br>
+                    Sistem tidak menemukan kecocokan aturan minimal 50% pada basis pengetahuan (knowledge base) untuk menarik konklusi kerusakan secara akurat.
+                </div>
+            {% endif %}
+        </div>
+
+        <div id="action-buttons">
+            <a href="/diagnosa" class="btn btn-blue">🔄 Diagnosis Ulang</a>
+            <button onclick="window.print()" class="btn btn-green">🖨️ Cetak Laporan (PDF)</button>
+            <a href="/" class="btn btn-slate">🏠 Kembali ke Beranda</a>
+        </div>
+    </div>
+
+</body>
+</html>

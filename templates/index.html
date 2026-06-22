@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pakar Jaringan LAN - Landing Page</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <img src="{{ url_for('static', filename='utb.png') }}" alt="Network Topology" class="hero-logo">
+                <h1>Sistem Pakar Diagnosis Gangguan Jaringan LAN</h1>
+                <p>Deteksi kerusakan, malafungsi infrastruktur, dan kendala kabel atau perangkat keras jaringan lokal Anda secara instan berbasis algoritma Forward Chaining.</p>
+                <a href="/diagnosa" class="btn-start">Mulai Diagnosis Sekarang</a>
+            </div>
+            
+            <div class="hero-mockup">
+                <img src="{{ url_for('static', filename='LAN.jpg') }}" alt="Network Topology" class="mockup-image">
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="section-header">
+            <h2>Tentang Aplikasi & Manfaat Utama</h2>
+            <p>Aplikasi ini mengadopsi basis pengetahuan (Knowledge Base) langsung dari seorang Senior Network Administrator untuk memandu penanganan masalah infrastruktur lokal secara presisi.</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="card-benefit">
+                <div class="card-number">01</div>
+                <h3>Efisiensi Waktu (Downtime)</h3>
+                <p>Mempersingkat waktu isolasi masalah dan penanganan kendala teknis jaringan tanpa perlu menunggu kehadiran teknisi lapangan.</p>
+            </div>
+
+            <div class="card-benefit">
+                <div class="card-number">02</div>
+                <h3>Panduan Mandiri</h3>
+                <p>Memberikan solusi langkah demi langkah perbaikan <b>troubleshooting</b> mandiri yang terstruktur berdasarkan penalaran inferensi logis.</p>
+            </div>
+
+            <div class="card-benefit">
+                <div class="card-number">03</div>
+                <h3>Validasi Command Line</h3>
+                <p>Menyediakan instruksi perintah Command Line (CMD) atau Terminal yang akurat untuk pengujian konektivitas tingkat lanjut <b>Ping, Traceroute, Ipconfig</b>.</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

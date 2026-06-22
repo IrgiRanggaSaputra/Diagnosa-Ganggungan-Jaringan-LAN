@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Gejala - Sistem Pakar</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/diagnosa.css') }}">
+</head>
+<body>
+
+    <header class="page-header">
+        <h1>Mulai Diagnosis Gangguan Jaringan</h1>
+        <p>Silakan centang satu atau beberapa gejala teknis yang sedang terjadi pada infrastruktur LAN Anda</p>
+    </header>
+
+    <div class="box">
+        <form action="/diagnosa/proses" method="POST">
+            
+            {% for symptom in symptoms %}
+            <label class="symptom-item">
+                <input type="checkbox" name="symptoms" value="{{ symptom.id }}">
+                <div>
+                    <span class="code">{{ symptom.code }}</span>
+                    <span class="name">{{ symptom.name }}</span>
+                </div>
+            </label>
+            {% endfor %}
+            
+            <button type="submit" class="btn-submit">
+                Proses Hasil Diagnosis 
+                <span>&rarr;</span>
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>
